@@ -9,8 +9,9 @@ const repo = (name: string) => `https://github.com/emirlls/${name}`;
 
 /**
  * Projects in display order. To add screenshots to a project, put
- * <file>.webp and <file>-thumb.webp under public/images/projects/<id>/
- * and list them in its `screenshots`.
+ * <file>.webp (up to 1600px) and <file>-thumb.webp (960×600) under
+ * public/images/projects/<id>/ and list them in its `screenshots`.
+ * Projects without screenshots show their signature line as the cover.
  */
 export const projects: Project[] = [
     {
@@ -55,7 +56,15 @@ export const projects: Project[] = [
         stack: ["ABP 10.3", "PostgreSQL", "SignalR", "MinIO", "React 19"],
         links: [],
         signature: "lineup.suggest(tonight) // hungarian",
-        screenshots: []
+        screenshots: [
+            { file: "player-card", caption: { tr: "Oylarla şekillenen oyuncu kartı", en: "Player card shaped by votes" } },
+            { file: "lineup", caption: { tr: "Sürükle-bırak diziliş", en: "Drag-and-drop lineup" } },
+            { file: "squad", caption: { tr: "Takım kadrosu", en: "Team squad" } },
+            { file: "predictions", caption: { tr: "Skor tahminleri ve puan tablosu", en: "Score predictions and leaderboard" } },
+            { file: "profile", caption: { tr: "Yetenek radarıyla profil", en: "Profile with skill radar" } },
+            { file: "job-board", caption: { tr: "Oyuncu arayan takımların ilan panosu", en: "Board of teams looking for players" } },
+            { file: "overview", caption: { tr: "Tanıtım görseli", en: "Overview" } }
+        ]
     },
     {
         id: "unseal",
@@ -74,7 +83,14 @@ export const projects: Project[] = [
             { label: webClient, href: repo("unseal-ui") }
         ],
         signature: "capsule.sealUntil(\"2030-01-01\")",
-        screenshots: []
+        screenshots: [
+            { file: "feed", caption: { tr: "Kapsül akışı", en: "Capsule feed" } },
+            { file: "new-capsule", caption: { tr: "Konumlu yeni kapsül", en: "New capsule with location" } },
+            { file: "capsule-detail", caption: { tr: "Açılmış kapsül ve yorumlar", en: "Opened capsule with comments" } },
+            { file: "profile", caption: { tr: "Profil ve kapsül arşivi", en: "Profile and capsule archive" } },
+            { file: "qr-code", caption: { tr: "Kapsül QR kodu", en: "Capsule QR code" } },
+            { file: "sign-in", caption: { tr: "Giriş", en: "Sign in" } }
+        ]
     },
     {
         id: "vitallink",
@@ -90,7 +106,10 @@ export const projects: Project[] = [
         stack: [".NET 10", "ABP", "DDD", "OpenIddict", "Event Bus"],
         links: [{ label: github, href: repo("VitalLink") }],
         signature: "donors.nearby(radius: 5km)",
-        screenshots: []
+        screenshots: [
+            { file: "mobile", caption: { tr: "Yakındaki acil kan ihtiyacı bildirimleri", en: "Nearby urgent blood requests" } },
+            { file: "web-dashboard", caption: { tr: "Web paneli", en: "Web dashboard" } }
+        ]
     },
     {
         id: "katkat",

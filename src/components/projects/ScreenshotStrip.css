@@ -58,3 +58,26 @@
         scroll-snap-align: start;
     }
 }
+
+/* Regular cards: one scrollable row, so every card keeps the same rhythm. */
+.project:not(.project--featured) .strip {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 7.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--space-6);
+    padding: 0 var(--space-6) var(--space-6);
+    scrollbar-width: thin;
+}
+
+.project:not(.project--featured) .strip li {
+    scroll-snap-align: start;
+}
+
+@media (max-width: 640px) {
+    .project:not(.project--featured) .strip {
+        scroll-padding-inline: var(--space-5);
+        padding: 0 var(--space-5) var(--space-5);
+    }
+}
