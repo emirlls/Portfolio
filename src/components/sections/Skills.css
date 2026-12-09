@@ -1,0 +1,28 @@
+.skills__row {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: baseline;
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--color-line);
+}
+
+.skills__row:first-child {
+    padding-top: 0;
+}
+
+.skills__row:last-child {
+    border-bottom: 0;
+}
+
+.skills dt {
+    font-weight: 600;
+    font-size: var(--text-sm);
+}
+
+@media (max-width: 640px) {
+    .skills__row {
+        grid-template-columns: 1fr;
+        gap: var(--space-2);
+    }
+}
