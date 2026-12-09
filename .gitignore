@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.local
+.claude/
+
+# Kept local, never committed
+*.md
