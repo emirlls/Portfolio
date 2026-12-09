@@ -1,685 +1,302 @@
 <!DOCTYPE html>
-<html lang="tr" class="scroll-smooth">
+<html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emir Leylek - Backend Developer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#2563eb',
-                        secondary: '#0ea5e9',
-                        dark: '#0f172a',
-                        'dark-light': '#1e293b',
-                    }
-                }
-            }
-        }
-    </script>
+    <title>Emir Leylek | .NET Backend Developer</title>
+    <meta name="description" content="Emir Leylek: .NET ve ABP Framework ile ölçeklenebilir backend sistemleri geliştiren yazılım mühendisi.">
+    <meta name="theme-color" content="#edf0ec">
+    <meta property="og:title" content="Emir Leylek | .NET Backend Developer">
+    <meta property="og:description" content=".NET, ABP Framework, PostgreSQL, Redis, RabbitMQ ve yerel LLM'lerle backend sistemleri.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://emirlls.github.io/Portfolio/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316202a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%2343c2ad' text-anchor='middle'%3EEL%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body class="bg-dark text-slate-200">
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full bg-dark/95 backdrop-blur-md z-50 shadow-lg border-b border-primary/20">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                EL
-            </div>
-            <div class="flex items-center gap-6">
-                <ul class="hidden md:flex gap-8">
-                    <li><a href="#home" class="nav-link hover:text-secondary transition-colors font-medium" data-tr="nav_home" data-en="Home">Ana Sayfa</a></li>
-                    <li><a href="#about" class="nav-link hover:text-secondary transition-colors font-medium" data-tr="nav_about" data-en="About">Hakkımda</a></li>
-                    <li><a href="#skills" class="nav-link hover:text-secondary transition-colors font-medium" data-tr="nav_skills" data-en="Skills">Yetenekler</a></li>
-                    <li><a href="#experience" class="nav-link hover:text-secondary transition-colors font-medium" data-tr="nav_experience" data-en="Experience">Deneyim</a></li>
-                    <li><a href="#projects" class="nav-link hover:text-secondary transition-colors font-medium" data-tr="nav_projects" data-en="Projects">Projeler</a></li>
-                    <li><a href="#contact" class="nav-link hover:text-secondary transition-colors font-medium" data-tr="nav_contact" data-en="Contact">İletişim</a></li>
+<body>
+    <a class="skip-link" href="#main" data-i18n="skip">İçeriğe geç</a>
+
+    <header class="site-header">
+        <nav class="nav container" aria-label="Ana menü">
+            <a class="nav__brand" href="#top" aria-label="Emir Leylek, başa dön">EL</a>
+
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+                <span class="visually-hidden" data-i18n="nav.menu">Menü</span>
+                <span class="nav__toggle-bar" aria-hidden="true"></span>
+            </button>
+
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__links">
+                    <li><a href="#about" data-i18n="nav.about">Hakkımda</a></li>
+                    <li><a href="#skills" data-i18n="nav.skills">Yetenekler</a></li>
+                    <li><a href="#experience" data-i18n="nav.experience">Deneyim</a></li>
+                    <li><a href="#projects" data-i18n="nav.projects">Projeler</a></li>
+                    <li><a href="#contact" data-i18n="nav.contact">İletişim</a></li>
                 </ul>
-                <select id="lang-select" class="px-4 py-2 bg-dark-light border border-primary/30 rounded-lg text-slate-200 cursor-pointer hover:border-primary transition-all font-medium outline-none">
-                    <option value="tr">🇹🇷 Türkçe</option>
-                    <option value="en">🇬🇧 English</option>
-                </select>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-dark to-dark-light relative overflow-hidden">
-        <!-- 3D Canvas -->
-        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full"></canvas>
-        
-        <div class="text-center z-10 px-6 max-w-4xl relative">
-            <h1 class="text-5xl md:text-7xl font-bold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent animate-fade-in">
-                Emir Leylek
-            </h1>
-            <div class="text-2xl md:text-3xl text-slate-400 mb-6 animate-fade-in-delay-1" data-tr="hero_subtitle" data-en="Backend Developer">
-                Backend Developer
-            </div>
-            <p class="text-lg md:text-xl text-slate-300 mb-8 max-w-2xl mx-auto animate-fade-in-delay-2" data-tr="hero_description" data-en="I develop scalable and reliable backend systems. I am a software developer specialized in .NET Core, microservice architecture and modern technologies.">
-                Ölçeklenebilir ve güvenilir backend sistemleri geliştiriyorum. .NET Core, mikroservis mimarisi ve modern teknolojiler konusunda uzmanlaşmış bir yazılım geliştiricisiyim.
-            </p>
-            
-            <div class="flex gap-6 justify-center mt-8 animate-fade-in-delay-3">
-                <a href="https://linkedin.com/in/emir-leylek-0a679a193/" target="_blank" 
-                   class="w-12 h-12 rounded-full bg-dark-light/80 backdrop-blur-sm border-2 border-transparent hover:border-secondary flex items-center justify-center hover:bg-primary transition-all hover:-translate-y-1 hover:scale-110">
-                    <i class="fab fa-linkedin-in"></i>
-                </a>
-                <a href="https://github.com/emirlls" target="_blank"
-                   class="w-12 h-12 rounded-full bg-dark-light/80 backdrop-blur-sm border-2 border-transparent hover:border-secondary flex items-center justify-center hover:bg-primary transition-all hover:-translate-y-1 hover:scale-110">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="mailto:emrlylk4225@gmail.com"
-                   class="w-12 h-12 rounded-full bg-dark-light/80 backdrop-blur-sm border-2 border-transparent hover:border-secondary flex items-center justify-center hover:bg-primary transition-all hover:-translate-y-1 hover:scale-110">
-                    <i class="fas fa-envelope"></i>
-                </a>
-                <a href="tel:+905318919905"
-                   class="w-12 h-12 rounded-full bg-dark-light/80 backdrop-blur-sm border-2 border-transparent hover:border-secondary flex items-center justify-center hover:bg-primary transition-all hover:-translate-y-1 hover:scale-110">
-                    <i class="fas fa-phone"></i>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="py-20 px-6 max-w-7xl mx-auto">
-        <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 relative pb-4" data-tr="about_title" data-en="About Me">
-            Hakkımda
-            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-primary to-secondary rounded-full"></div>
-        </h2>
-        
-        <div class="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-                <h3 class="text-2xl text-secondary mb-4" data-tr="about_role" data-en="Backend Developer">Backend Developer</h3>
-                <p class="text-slate-400 mb-4" data-tr="about_p1" data-en="I graduated from Eskisehir Osmangazi University Computer Engineering. I have practical experience in developing backend systems with .NET Core.">
-                    Eskişehir Osmangazi Üniversitesi Bilgisayar Mühendisliği mezunuyum. .NET Core ile backend sistemleri geliştirme konusunda pratik deneyime sahibim.
-                </p>
-                <p class="text-slate-400 mb-4" data-tr="about_p2" data-en="I develop scalable, maintainable and testable applications with Clean Architecture, Domain-Driven Design (DDD) and modern software development principles.">
-                    Clean Architecture, Domain-Driven Design (DDD) ve modern yazılım geliştirme prensipleriyle ölçeklenebilir, sürdürülebilir ve test edilebilir uygulamalar geliştiriyorum.
-                </p>
-                <p class="text-slate-400" data-tr="about_p3" data-en="I produce solutions to real-world problems such as smart city solutions, geographic information systems and payment systems.">
-                    Akıllı şehir çözümleri, coğrafi bilgi sistemleri ve ödeme sistemleri gibi gerçek dünya problemlerine çözümler üretiyorum.
-                </p>
-            </div>
-            
-            <div class="grid grid-cols-2 gap-4">
-                <div class="bg-dark-light p-6 rounded-xl border border-primary/20 hover:border-primary transition-all hover:-translate-y-2 text-center">
-                    <div class="text-4xl font-bold text-primary mb-2">2+</div>
-                    <div class="text-slate-400 text-sm" data-tr="stat_experience" data-en="Years Experience">Yıl Deneyim</div>
-                </div>
-                <div class="bg-dark-light p-6 rounded-xl border border-primary/20 hover:border-primary transition-all hover:-translate-y-2 text-center">
-                    <div class="text-4xl font-bold text-primary mb-2">10+</div>
-                    <div class="text-slate-400 text-sm" data-tr="stat_projects" data-en="Projects">Proje</div>
-                </div>
-                <div class="bg-dark-light p-6 rounded-xl border border-primary/20 hover:border-primary transition-all hover:-translate-y-2 text-center">
-                    <div class="text-4xl font-bold text-primary mb-2">15+</div>
-                    <div class="text-slate-400 text-sm" data-tr="stat_technologies" data-en="Technologies">Teknoloji</div>
-                </div>
-                <div class="bg-dark-light p-6 rounded-xl border border-primary/20 hover:border-primary transition-all hover:-translate-y-2 text-center">
-                    <div class="text-4xl font-bold text-primary mb-2">100%</div>
-                    <div class="text-slate-400 text-sm" data-tr="stat_success" data-en="Success">Başarı</div>
+                <div class="lang-switch" role="group" aria-label="Dil / Language">
+                    <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+                    <button type="button" data-lang="en" aria-pressed="false">EN</button>
                 </div>
             </div>
-        </div>
-    </section>
+        </nav>
+    </header>
 
-    <!-- Skills Section -->
-    <section id="skills" class="py-20 px-6 max-w-7xl mx-auto">
-        <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 relative pb-4" data-tr="skills_title" data-en="Technical Skills">
-            Teknik Yetenekler
-            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-primary to-secondary rounded-full"></div>
-        </h2>
-        
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="bg-dark-light p-8 rounded-2xl border border-primary/20 hover:border-primary transition-all hover:-translate-y-3 hover:shadow-xl hover:shadow-primary/20">
-                <h3 class="text-xl text-secondary mb-6 flex items-center gap-2">
-                    <i class="fas fa-code"></i> Backend
-                </h3>
-                <ul class="space-y-3">
-                    <li class="text-slate-400 flex items-center gap-2">
-                        <span class="text-primary text-xl">▹</span> .NET Core
-                    </li>
-                    <li class="text-slate-400 flex items-center gap-2">
-                        <span class="text-primary text-xl">▹</span> Entity Framework Core
-                    </li>
-                    <li class="text-slate-400 flex items-center gap-2">
-                        <span class="text-primary text-xl">▹</span> ABP Framework
-                    </li>
-                    <li class="text-slate-400 flex items-center gap-2">
-                        <span class="text-primary text-xl">▹</span> Dapper
-                    </li>
-                    <li class="text-slate-400 flex items-center gap-2">
-                        <span class="text-primary text-xl">▹</span> ASP.NET MVC
-                    </li>
-                </ul>
-            </div>
-
-            <div class="bg-dark-light p-8 rounded-2xl border border-primary/20 hover:border-primary transition-all hover:-translate-y-3 hover:shadow-xl hover:shadow-primary/20">
-                <h3 class="text-xl text-secondary mb-6 flex items-center gap-2">
-                    <i class="fas fa-database"></i> Veritabanı
-                </h3>
-                <ul class="space-y-3">
-                    <li class="text-slate-400 flex items-center gap-2">
-                        <span class="text-primary text-xl">▹</span> PostgreSQL
-                    </li>
-                    <li class="text-slate-400 flex items-center gap-2">
-                        <span class="text-primary text-xl">▹</span> MSSQL
-                    </li>
-                    <li class="text-slate-400 flex items-center gap-2">
-                        <span class="text-primary text-xl">▹</span> Redis
-                    </li>
-                    <li class="text-slate-400 flex items-center gap-2">
-                        <span class="text-primary text-xl">▹</span> Elastic Search
-                    </li>
-                </ul>
-            </div>
-
-            <div class="bg-dark-light p-8 rounded-2xl border border-primary/20 hover:border-primary transition-all hover:-translate-y-3 hover:shadow-xl hover:shadow-primary/20">
-                <h3 class="text-xl text-secondary mb-6 flex items-center gap-2">
-                    <i class="fas fa-project-diagram"></i> Mimari
-                </h3>
-                <ul class="space-y-3">
-                    <li class="text-slate-400 flex items-center gap-2">
-                        <span class="text-primary text-xl">▹</span> Clean Architecture
-                    </li>
-                    <li class="text-slate-400 flex items-center gap-2">
-                        <span class="text-primary text-xl">▹</span> Domain-Driven Design
-                    </li>
-                    <li class="text-slate-400 flex items-center gap-2">
-                        <span class="text-primary text-xl">▹</span> Event-Driven Design
-                    </li>
-                    <li class="text-slate-400 flex items-center gap-2">
-                        <span class="text-primary text-xl">▹</span> Repository Pattern
-                    </li>
-                    <li class="text-slate-400 flex items-center gap-2">
-                        <span class="text-primary text-xl">▹</span> Microservices
-                    </li>
-                </ul>
-            </div>
-
-            <div class="bg-dark-light p-8 rounded-2xl border border-primary/20 hover:border-primary transition-all hover:-translate-y-3 hover:shadow-xl hover:shadow-primary/20">
-                <h3 class="text-xl text-secondary mb-6 flex items-center gap-2">
-                    <i class="fas fa-tools"></i> DevOps & Tools
-                </h3>
-                <ul class="space-y-3">
-                    <li class="text-slate-400 flex items-center gap-2">
-                        <span class="text-primary text-xl">▹</span> Docker
-                    </li>
-                    <li class="text-slate-400 flex items-center gap-2">
-                        <span class="text-primary text-xl">▹</span> Git
-                    </li>
-                    <li class="text-slate-400 flex items-center gap-2">
-                        <span class="text-primary text-xl">▹</span> CI/CD
-                    </li>
-                    <li class="text-slate-400 flex items-center gap-2">
-                        <span class="text-primary text-xl">▹</span> RabbitMQ
-                    </li>
-                    <li class="text-slate-400 flex items-center gap-2">
-                        <span class="text-primary text-xl">▹</span> Agile
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="py-20 px-6 max-w-7xl mx-auto">
-        <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 relative pb-4" data-tr="experience_title" data-en="Work Experience">
-            İş Deneyimi
-            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-primary to-secondary rounded-full"></div>
-        </h2>
-        
-        <div class="relative pl-8 md:pl-12">
-            <div class="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary to-secondary"></div>
-            
-            <div class="relative mb-12 pl-8">
-                <div class="absolute left-[-2.6rem] md:left-[-3.1rem] top-0 w-3 h-3 bg-primary rounded-full border-4 border-dark"></div>
-                <h3 class="text-2xl text-secondary mb-2" data-tr="exp1_title" data-en="Backend Developer">Backend Developer</h3>
-                <div class="text-primary font-semibold mb-1" data-tr="exp1_company" data-en="Piton Technology - Eskisehir">Piton Technology - Eskişehir</div>
-                <div class="text-slate-400 text-sm mb-4" data-tr="exp1_date" data-en="July 2024 - Present">Temmuz 2024 - Devam Ediyor</div>
-                <ul class="space-y-2 text-slate-400">
-                    <li class="flex gap-2"><span class="text-primary">✓</span><span data-tr="exp1_desc1" data-en="Designed scalable web applications for smart city solutions, GIS and payment systems">Akıllı şehir çözümleri, CBS ve ödeme sistemleri için ölçeklenebilir web uygulamaları tasarladım</span></li>
-                    <li class="flex gap-2"><span class="text-primary">✓</span><span data-tr="exp1_desc2" data-en="Improved response time by 40% using .NET Core, EF Core, ABP Framework and Clean Architecture">NET Core, EF Core, ABP Framework ve Clean Architecture kullanarak yanıt süresini %40 iyileştirdim</span></li>
-                    <li class="flex gap-2"><span class="text-primary">✓</span><span data-tr="exp1_desc3" data-en="Optimized performance with Redis caching and Elastic Search">Redis caching ve Elastic Search ile performans optimizasyonu sağladım</span></li>
-                    <li class="flex gap-2"><span class="text-primary">✓</span><span data-tr="exp1_desc4" data-en="Built asynchronous message pipelines with RabbitMQ, processing tens of thousands of messages daily">RabbitMQ ile asenkron mesaj pipeline'ları oluşturarak günde on binlerce mesaj işledim</span></li>
-                    <li class="flex gap-2"><span class="text-primary">✓</span><span data-tr="exp1_desc5" data-en="Created clean and maintainable codebases with DDD and Repository Pattern">DDD ve Repository Pattern ile temiz ve sürdürülebilir kod tabanları oluşturdum</span></li>
-                </ul>
-            </div>
-
-            <div class="relative mb-12 pl-8">
-                <div class="absolute left-[-2.6rem] md:left-[-3.1rem] top-0 w-3 h-3 bg-primary rounded-full border-4 border-dark"></div>
-                <h3 class="text-2xl text-secondary mb-2" data-tr="exp2_title" data-en="Backend Developer Intern">Backend Developer Intern</h3>
-                <div class="text-primary font-semibold mb-1" data-tr="exp2_company" data-en="Piton Technology - Eskisehir">Piton Technology - Eskişehir</div>
-                <div class="text-slate-400 text-sm mb-4" data-tr="exp2_date" data-en="May 2024 - July 2024">Mayıs 2024 - Temmuz 2024</div>
-                <ul class="space-y-2 text-slate-400">
-                    <li class="flex gap-2"><span class="text-primary">✓</span><span data-tr="exp2_desc1" data-en="Developed modular and secure bank management system">Modüler ve güvenli banka yönetim sistemi geliştirdim</span></li>
-                    <li class="flex gap-2"><span class="text-primary">✓</span><span data-tr="exp2_desc2" data-en="Used .NET Core, ABP Framework, SQL Server, Redis and Elastic Search">NET Core, ABP Framework, SQL Server, Redis ve Elastic Search kullandım</span></li>
-                    <li class="flex gap-2"><span class="text-primary">✓</span><span data-tr="exp2_desc3" data-en="Developed admin panel that streamlines bank transaction management">Banka işlem yönetimini kolaylaştıran admin paneli geliştirdim</span></li>
-                </ul>
-            </div>
-
-            <div class="relative mb-12 pl-8">
-                <div class="absolute left-[-2.6rem] md:left-[-3.1rem] top-0 w-3 h-3 bg-primary rounded-full border-4 border-dark"></div>
-                <h3 class="text-2xl text-secondary mb-2" data-tr="exp3_title" data-en="Backend Developer Intern">Backend Developer Intern</h3>
-                <div class="text-primary font-semibold mb-1" data-tr="exp3_company" data-en="Metasoft - Eskisehir">Metasoft - Eskişehir</div>
-                <div class="text-slate-400 text-sm mb-4" data-tr="exp3_date" data-en="January 2024 - February 2024">Ocak 2024 - Şubat 2024</div>
-                <ul class="space-y-2 text-slate-400">
-                    <li class="flex gap-2"><span class="text-primary">✓</span><span data-tr="exp3_desc1" data-en="Developed rating portal using .NET Core, SQL, HTML, CSS and JavaScript">NET Core, SQL, HTML, CSS ve JavaScript kullanarak değerlendirme portalı geliştirdim</span></li>
-                    <li class="flex gap-2"><span class="text-primary">✓</span><span data-tr="exp3_desc2" data-en="Analyzed customer feedback data and proposed system improvements">Müşteri geri bildirim verilerini analiz ederek sistem iyileştirmeleri önerdim</span></li>
-                </ul>
-            </div>
-
-            <div class="relative pl-8">
-                <div class="absolute left-[-2.6rem] md:left-[-3.1rem] top-0 w-3 h-3 bg-primary rounded-full border-4 border-dark"></div>
-                <h3 class="text-2xl text-secondary mb-2" data-tr="exp4_title" data-en="Backend Developer Intern">Backend Developer Intern</h3>
-                <div class="text-primary font-semibold mb-1" data-tr="exp4_company" data-en="Selcuk University - Konya">Selçuk Üniversitesi - Konya</div>
-                <div class="text-slate-400 text-sm mb-4" data-tr="exp4_date" data-en="January 2023 - February 2023">Ocak 2023 - Şubat 2023</div>
-                <ul class="space-y-2 text-slate-400">
-                    <li class="flex gap-2"><span class="text-primary">✓</span><span data-tr="exp4_desc1" data-en="Developed comprehensive car rental application using .NET Core and SQL">NET Core ve SQL kullanarak kapsamlı araç kiralama uygulaması geliştirdim</span></li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="py-20 px-6 max-w-7xl mx-auto">
-        <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 relative pb-4" data-tr="projects_title" data-en="Projects">
-            Projeler
-            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-primary to-secondary rounded-full"></div>
-        </h2>
-        
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div class="bg-dark-light rounded-2xl overflow-hidden border border-primary/20 hover:border-primary transition-all hover:-translate-y-3 hover:shadow-xl hover:shadow-primary/20">
-                <div class="bg-gradient-to-br from-primary to-secondary p-8 text-center">
-                    <div class="text-6xl mb-4">🎓</div>
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero container" id="top">
+            <div class="hero__intro">
+                <p class="hero__role" data-i18n="hero.role">Eskişehir'de .NET backend geliştiricisi</p>
+                <h1 class="hero__name">Emir<br>Leylek</h1>
+                <p class="hero__pitch" data-i18n="hero.pitch">Akıllı şehir, coğrafi bilgi ve ödeme sistemleri için hızlı, okunabilir ve uzun ömürlü backend servisleri yazıyorum.</p>
+                <div class="hero__actions">
+                    <a class="button button--primary" href="#projects" data-i18n="hero.ctaProjects">Projeleri incele</a>
+                    <a class="button button--ghost" href="mailto:emrlylk4225@gmail.com" data-i18n="hero.ctaMail">E-posta gönder</a>
                 </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-3" data-tr="project1_title" data-en="Student Information System">Öğrenci Bilgi Sistemi</h3>
-                    <p class="text-slate-400 mb-4" data-tr="project1_desc" data-en="A portal that provides real-time information on course schedules, exam results and attendance status for students and faculty members.">
-                        Öğrenciler ve öğretim görevlileri için ders programları, sınav sonuçları ve devam durumu bilgilerini anlık olarak sunan portal.
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 bg-primary/20 text-secondary text-sm rounded-full border border-primary/30">ASP.NET MVC</span>
-                        <span class="px-3 py-1 bg-primary/20 text-secondary text-sm rounded-full border border-primary/30">SQL Server</span>
-                        <span class="px-3 py-1 bg-primary/20 text-secondary text-sm rounded-full border border-primary/30">C#</span>
+            </div>
+
+            <figure class="trace" aria-labelledby="trace-caption">
+                <div class="trace__bar">
+                    <span class="trace__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="trace__title">vitallink-api / trace</span>
+                </div>
+                <ol class="trace__lines">
+                    <li class="trace__request"><span class="trace__method">GET</span> /api/app/donors/nearby?radius=5km</li>
+                    <li><span class="trace__span">auth</span><span class="trace__detail">OpenIddict token validated</span><span class="trace__ms">3 ms</span></li>
+                    <li><span class="trace__span">cache</span><span class="trace__detail">Redis miss, reading from db</span><span class="trace__ms">1 ms</span></li>
+                    <li><span class="trace__span">query</span><span class="trace__detail">PostgreSQL geo filter, 42 rows</span><span class="trace__ms">18 ms</span></li>
+                    <li><span class="trace__span">event</span><span class="trace__detail">RabbitMQ DonorMatched published</span><span class="trace__ms">2 ms</span></li>
+                    <li class="trace__response"><span class="trace__span">200</span><span class="trace__detail">OK</span><span class="trace__ms">26 ms</span></li>
+                </ol>
+                <figcaption class="trace__caption" id="trace-caption" data-i18n="hero.traceCaption">VitalLink'te bir isteğin yolculuğu: kimlik doğrulama, önbellek, sorgu, olay.</figcaption>
+            </figure>
+        </section>
+
+        <!-- About -->
+        <section class="section container" id="about" aria-labelledby="about-title">
+            <h2 class="section__title" id="about-title" data-i18n="about.title">Hakkımda</h2>
+            <div class="about">
+                <div class="about__text">
+                    <p data-i18n="about.p1">Eskişehir Osmangazi Üniversitesi Bilgisayar Mühendisliği mezunuyum. Temmuz 2024'ten beri Piton Technology'de backend geliştiricisi olarak akıllı şehir, coğrafi bilgi ve ödeme sistemleri üzerinde çalışıyorum.</p>
+                    <p data-i18n="about.p2">İşimin merkezinde .NET ve ABP Framework var. Alanı Domain-Driven Design ile modelliyor; Redis, Elasticsearch ve RabbitMQ ile hızlandırıp ölçekliyorum. Bir servisin bugün çalışması kadar iki yıl sonra da kolayca okunabilmesini önemsiyorum.</p>
+                    <p data-i18n="about.p3">Son dönemde yerelde çalışan dil modelleriyle ürünler geliştiriyorum. CareerPilot'ta Ollama ve pgvector ile verinin dışarı çıkmadığı bir CV analizi ve iş eşleştirme altyapısı kurdum. Arayüzde React ve TypeScript, mobilde Flutter kullanıyorum.</p>
+                </div>
+                <dl class="facts">
+                    <div class="facts__row">
+                        <dt data-i18n="about.factNow">Şu an</dt>
+                        <dd>Piton Technology</dd>
+                    </div>
+                    <div class="facts__row">
+                        <dt data-i18n="about.factEducation">Eğitim</dt>
+                        <dd data-i18n="about.factEducationValue">ESOGÜ, Bilgisayar Mühendisliği</dd>
+                    </div>
+                    <div class="facts__row">
+                        <dt data-i18n="about.factLocation">Konum</dt>
+                        <dd data-i18n="about.factLocationValue">Eskişehir, Türkiye</dd>
+                    </div>
+                    <div class="facts__row">
+                        <dt data-i18n="about.factFocus">Odak</dt>
+                        <dd data-i18n="about.factFocusValue">Modüler monolit, multi-tenant SaaS, yerel LLM</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="section container" id="skills" aria-labelledby="skills-title">
+            <h2 class="section__title" id="skills-title" data-i18n="skills.title">Yetenekler</h2>
+            <dl class="skills">
+                <div class="skills__row">
+                    <dt>Backend</dt>
+                    <dd><ul class="tags"><li>C#</li><li>.NET 10</li><li>ASP.NET Core</li><li>ABP Framework</li><li>EF Core</li><li>Dapper</li><li>OpenIddict</li><li>SignalR</li></ul></dd>
+                </div>
+                <div class="skills__row">
+                    <dt data-i18n="skills.data">Veri</dt>
+                    <dd><ul class="tags"><li>PostgreSQL</li><li>pgvector</li><li>MSSQL</li><li>Redis</li><li>Elasticsearch</li></ul></dd>
+                </div>
+                <div class="skills__row">
+                    <dt data-i18n="skills.architecture">Mimari</dt>
+                    <dd><ul class="tags"><li>Domain-Driven Design</li><li>Clean Architecture</li><li>Modular Monolith</li><li>Microservices</li><li>Multi-tenancy</li><li>Event-Driven Design</li></ul></dd>
+                </div>
+                <div class="skills__row">
+                    <dt data-i18n="skills.messaging">Mesajlaşma</dt>
+                    <dd><ul class="tags"><li>RabbitMQ</li><li>Distributed Event Bus</li><li>Server-Sent Events</li></ul></dd>
+                </div>
+                <div class="skills__row">
+                    <dt data-i18n="skills.ai">Yapay zekâ</dt>
+                    <dd><ul class="tags"><li>Ollama</li><li>FastAPI</li><li>RAG</li><li>Embeddings</li><li>Python</li></ul></dd>
+                </div>
+                <div class="skills__row">
+                    <dt data-i18n="skills.client">Arayüz ve mobil</dt>
+                    <dd><ul class="tags"><li>React</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>Flutter</li></ul></dd>
+                </div>
+                <div class="skills__row">
+                    <dt data-i18n="skills.tools">Araçlar</dt>
+                    <dd><ul class="tags"><li>Docker</li><li>Git</li><li>CI/CD</li><li>Agile</li></ul></dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- Experience -->
+        <section class="section container" id="experience" aria-labelledby="experience-title">
+            <h2 class="section__title" id="experience-title" data-i18n="experience.title">Deneyim</h2>
+            <ol class="timeline">
+                <li class="timeline__item">
+                    <p class="timeline__date" data-i18n="experience.piton.date">Temmuz 2024 – Devam ediyor</p>
+                    <div class="timeline__body">
+                        <h3 class="timeline__role">Backend Developer</h3>
+                        <p class="timeline__company">Piton Technology, <span data-i18n="city.eskisehir">Eskişehir</span></p>
+                        <ul class="timeline__points">
+                            <li data-i18n="experience.piton.p1">Akıllı şehir, CBS ve ödeme sistemleri için ölçeklenebilir web uygulamaları tasarladım.</li>
+                            <li data-i18n="experience.piton.p2">.NET Core, EF Core, ABP Framework ve Clean Architecture ile yanıt sürelerini %40 iyileştirdim.</li>
+                            <li data-i18n="experience.piton.p3">Redis önbellekleme ve Elasticsearch ile arama ve okuma performansını artırdım.</li>
+                            <li data-i18n="experience.piton.p4">RabbitMQ ile günde on binlerce mesaj işleyen asenkron pipeline'lar kurdum.</li>
+                            <li data-i18n="experience.piton.p5">DDD ve Repository Pattern ile sürdürülebilir kod tabanları oluşturdum.</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="timeline__item">
+                    <p class="timeline__date" data-i18n="experience.pitonIntern.date">Mayıs 2024 – Temmuz 2024</p>
+                    <div class="timeline__body">
+                        <h3 class="timeline__role" data-i18n="experience.intern">Backend Developer Stajyeri</h3>
+                        <p class="timeline__company">Piton Technology, <span data-i18n="city.eskisehir">Eskişehir</span></p>
+                        <ul class="timeline__points">
+                            <li data-i18n="experience.pitonIntern.p1">.NET Core, ABP Framework, SQL Server, Redis ve Elasticsearch ile modüler ve güvenli bir banka yönetim sistemi geliştirdim.</li>
+                            <li data-i18n="experience.pitonIntern.p2">Banka işlemlerinin yönetimini kolaylaştıran bir yönetim paneli geliştirdim.</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="timeline__item">
+                    <p class="timeline__date" data-i18n="experience.metasoft.date">Ocak 2024 – Şubat 2024</p>
+                    <div class="timeline__body">
+                        <h3 class="timeline__role" data-i18n="experience.intern">Backend Developer Stajyeri</h3>
+                        <p class="timeline__company">Metasoft, <span data-i18n="city.eskisehir">Eskişehir</span></p>
+                        <ul class="timeline__points">
+                            <li data-i18n="experience.metasoft.p1">.NET Core, SQL, HTML, CSS ve JavaScript ile bir değerlendirme portalı geliştirdim.</li>
+                            <li data-i18n="experience.metasoft.p2">Müşteri geri bildirimlerini analiz ederek sistem iyileştirmeleri önerdim.</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="timeline__item">
+                    <p class="timeline__date" data-i18n="experience.selcuk.date">Ocak 2023 – Şubat 2023</p>
+                    <div class="timeline__body">
+                        <h3 class="timeline__role" data-i18n="experience.intern">Backend Developer Stajyeri</h3>
+                        <p class="timeline__company" data-i18n="experience.selcuk.company">Selçuk Üniversitesi, Konya</p>
+                        <ul class="timeline__points">
+                            <li data-i18n="experience.selcuk.p1">.NET Core ve SQL ile kapsamlı bir araç kiralama uygulaması geliştirdim.</li>
+                        </ul>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Projects -->
+        <section class="section container" id="projects" aria-labelledby="projects-title">
+            <h2 class="section__title" id="projects-title" data-i18n="projects.title">Projeler</h2>
+
+            <article class="featured">
+                <div class="featured__head">
+                    <h3 class="featured__name">CareerPilot</h3>
+                    <p class="featured__summary" data-i18n="projects.careerpilot.summary">Şirketlerle iş arayanları buluşturan, yapay zekâ destekli işe alım ve kariyer platformu.</p>
+                </div>
+                <div class="featured__body">
+                    <p data-i18n="projects.careerpilot.desc">CV'den yetenek ve deneyim çıkarıyor, ilanlara uygunluğu 100 üzerinden gerekçeleriyle puanlıyor, RAG tabanlı bir kariyer asistanı ve aday puanlama sunuyor. Tüm modeller yerelde çalışıyor; hiçbir veri dış bir yapay zekâ API'sine gitmiyor.</p>
+                    <ul class="featured__points">
+                        <li data-i18n="projects.careerpilot.p1">ABP 10.3 üzerinde multi-tenant modüler monolit</li>
+                        <li data-i18n="projects.careerpilot.p2">Kararı insan veriyor; her değerlendirme gerekçesiyle gösteriliyor</li>
+                        <li data-i18n="projects.careerpilot.p3">Server-Sent Events ile canlı güncellenen TR/EN arayüz</li>
+                    </ul>
+                    <ul class="tags">
+                        <li>.NET 10</li><li>ABP</li><li>PostgreSQL + pgvector</li><li>FastAPI</li><li>Ollama (Qwen3)</li><li>React 19</li><li>TanStack Query</li>
+                    </ul>
+                    <div class="links">
+                        <a class="button button--primary" href="https://careerpilot.com.tr" target="_blank" rel="noopener" data-i18n="projects.visitSite">Siteyi aç</a>
+                        <a class="link" href="https://github.com/emirlls/career-pilot" target="_blank" rel="noopener">Backend</a>
+                        <a class="link" href="https://github.com/emirlls/career-pilot-ui" target="_blank" rel="noopener" data-i18n="projects.ui">Arayüz</a>
                     </div>
                 </div>
-            </div>
+            </article>
 
-            <div class="bg-dark-light rounded-2xl overflow-hidden border border-primary/20 hover:border-primary transition-all hover:-translate-y-3 hover:shadow-xl hover:shadow-primary/20">
-                <div class="bg-gradient-to-br from-primary to-secondary p-8 text-center">
-                    <div class="text-6xl mb-4">🎮</div>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-3" data-tr="project2_title" data-en="Game Center Information System">Oyun Merkezi Bilgi Sistemi</h3>
-                    <p class="text-slate-400 mb-4" data-tr="project2_desc" data-en="A system for game center operators to manage rented computers, track rental periods and process customer orders.">
-                        Oyun merkezi operatörleri için kiralanan bilgisayarları yönetme, kiralama sürelerini takip etme ve müşteri siparişlerini işleme sistemi.
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 bg-primary/20 text-secondary text-sm rounded-full border border-primary/30">ASP.NET</span>
-                        <span class="px-3 py-1 bg-primary/20 text-secondary text-sm rounded-full border border-primary/30">SQL</span>
-                        <span class="px-3 py-1 bg-primary/20 text-secondary text-sm rounded-full border border-primary/30" data-tr="project2_tag" data-en="Business Management">İş Yönetimi</span>
+            <ul class="projects">
+                <li class="project">
+                    <h3 class="project__name">Unseal</h3>
+                    <p class="project__desc" data-i18n="projects.unseal.desc">Dijital zaman kapsülü olarak tasarlanmış bir sosyal medya platformu. Fotoğraf, video, ses ve metinler, belirlenen tarihe kadar mühürlü kapsüllerde saklanıyor.</p>
+                    <ul class="tags tags--small"><li>.NET 10</li><li>ABP</li><li>Elasticsearch</li><li>RabbitMQ</li><li>Redis</li><li>SignalR</li></ul>
+                    <div class="links">
+                        <a class="link" href="https://github.com/emirlls/unseal" target="_blank" rel="noopener">Backend</a>
+                        <a class="link" href="https://github.com/emirlls/unseal-ui" target="_blank" rel="noopener" data-i18n="projects.ui">Arayüz</a>
                     </div>
-                </div>
-            </div>
-
-            <div class="bg-dark-light rounded-2xl overflow-hidden border border-primary/20 hover:border-primary transition-all hover:-translate-y-3 hover:shadow-xl hover:shadow-primary/20">
-                <div class="bg-gradient-to-br from-primary to-secondary p-8 text-center">
-                    <div class="text-6xl mb-4">🏥</div>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-3" data-tr="project3_title" data-en="Veterinary Information System">Veteriner Bilgi Sistemi</h3>
-                    <p class="text-slate-400 mb-4" data-tr="project3_desc" data-en="A desktop application that helps veterinarians manage patient records and business operations.">
-                        Veterinerlerin hasta kayıtlarını ve iş operasyonlarını yönetmelerine yardımcı olan masaüstü uygulaması.
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 bg-primary/20 text-secondary text-sm rounded-full border border-primary/30">.NET Framework</span>
-                        <span class="px-3 py-1 bg-primary/20 text-secondary text-sm rounded-full border border-primary/30">SQL Server</span>
-                        <span class="px-3 py-1 bg-primary/20 text-secondary text-sm rounded-full border border-primary/30">Desktop</span>
+                </li>
+                <li class="project">
+                    <h3 class="project__name">KatKat</h3>
+                    <p class="project__desc" data-i18n="projects.katkat.desc">Apartman ve site yönetimi için multi-tenant bir SaaS. Ortak alan rezervasyonu, komşular arası yardımlaşma ve acil durum akışlarını oyunlaştırmayla birleştiriyor.</p>
+                    <ul class="tags tags--small"><li>.NET 10</li><li>ABP</li><li>PostgreSQL</li><li>SignalR</li><li>React</li><li>Flutter</li></ul>
+                    <div class="links">
+                        <a class="link" href="https://github.com/emirlls/KatKat" target="_blank" rel="noopener">Backend</a>
+                        <a class="link" href="https://github.com/emirlls/KatKat-UI" target="_blank" rel="noopener" data-i18n="projects.ui">Arayüz</a>
+                        <a class="link" href="https://github.com/emirlls/KatKat-Mobile" target="_blank" rel="noopener" data-i18n="projects.mobile">Mobil</a>
                     </div>
-                </div>
+                </li>
+                <li class="project">
+                    <h3 class="project__name">VitalLink</h3>
+                    <p class="project__desc" data-i18n="projects.vitallink.desc">Kan ve trombosit bağışını hızlandıran olay güdümlü bir backend. Bağışçıları ihtiyaç sahipleriyle konuma göre eşleştiriyor; uç noktalar rate limiting ile korunuyor.</p>
+                    <ul class="tags tags--small"><li>.NET 10</li><li>ABP</li><li>DDD</li><li>OpenIddict</li><li>Event Bus</li></ul>
+                    <div class="links">
+                        <a class="link" href="https://github.com/emirlls/VitalLink" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </li>
+                <li class="project">
+                    <h3 class="project__name">BankApi</h3>
+                    <p class="project__desc" data-i18n="projects.bankapi.desc">Bir bankacılık sisteminde kullanılabilecek Web API'leri: hesap ve işlem yönetimi, önbellekleme, arama ve asenkron mesajlaşma.</p>
+                    <ul class="tags tags--small"><li>.NET Core</li><li>ABP</li><li>PostgreSQL</li><li>Redis</li><li>Elasticsearch</li><li>RabbitMQ</li></ul>
+                    <div class="links">
+                        <a class="link" href="https://github.com/emirlls/BankApi" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </li>
+                <li class="project">
+                    <h3 class="project__name" data-i18n="projects.xss.name">Makine öğrenmesiyle XSS tespiti</h3>
+                    <p class="project__desc" data-i18n="projects.xss.desc">Zararlı XSS girdilerini sınıflandıran bir makine öğrenmesi modeli ve modeli deneyebileceğiniz bir web demosu.</p>
+                    <ul class="tags tags--small"><li>Python</li><li>Machine Learning</li></ul>
+                    <div class="links">
+                        <a class="link" href="https://github.com/emirlls/XSS-Detection-with-Machine-Learning-and-Web-Demo" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="archive">
+                <h3 class="archive__title" data-i18n="projects.archiveTitle">Daha eski çalışmalar</h3>
+                <ul class="archive__list">
+                    <li><a class="link" href="https://github.com/emirlls/Vet" target="_blank" rel="noopener" data-i18n="projects.vet">Veteriner bilgi sistemi</a> <span>.NET Framework, SQL Server</span></li>
+                    <li><a class="link" href="https://github.com/emirlls/Ethernet-Cafe-.Net" target="_blank" rel="noopener" data-i18n="projects.cafe">Oyun merkezi yönetim sistemi</a> <span>ASP.NET, SQL</span></li>
+                    <li><span data-i18n="projects.student">Öğrenci bilgi sistemi</span> <span>ASP.NET MVC, SQL Server</span></li>
+                </ul>
+                <a class="link" href="https://github.com/emirlls?tab=repositories" target="_blank" rel="noopener" data-i18n="projects.allRepos">Tüm repoları GitHub'da gör</a>
             </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="section container contact" id="contact" aria-labelledby="contact-title">
+            <h2 class="section__title" id="contact-title" data-i18n="contact.title">İletişim</h2>
+            <p class="contact__lead" data-i18n="contact.lead">Bir proje, iş fırsatı ya da backend üzerine bir sohbet için yazabilirsiniz.</p>
+            <a class="contact__mail" href="mailto:emrlylk4225@gmail.com">emrlylk4225@gmail.com</a>
+            <ul class="contact__links">
+                <li><a class="link" href="https://linkedin.com/in/emir-leylek-0a679a193/" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a class="link" href="https://github.com/emirlls" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a class="link" href="tel:+905318919905">+90 531 891 99 05</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <p>© <span id="year">2026</span> Emir Leylek</p>
+            <a class="link" href="#top" data-i18n="footer.top">Başa dön</a>
         </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 px-6 max-w-7xl mx-auto">
-        <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 relative pb-4" data-tr="contact_title" data-en="Contact">
-            İletişim
-            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-primary to-secondary rounded-full"></div>
-        </h2>
-        
-        <div class="text-center max-w-2xl mx-auto">
-            <p class="text-slate-400 mb-12" data-tr="contact_description" data-en="You can contact me for your projects. I am always open to new opportunities and collaborations.">
-                Projeleriniz için benimle iletişime geçebilirsiniz. Yeni fırsatlar ve işbirlikleri için her zaman açığım.
-            </p>
-            
-            <div class="grid md:grid-cols-2 gap-6">
-                <div class="bg-dark-light p-8 rounded-2xl border border-primary/20 hover:border-primary hover:-translate-y-2 transition-all">
-                    <i class="fas fa-envelope text-4xl text-primary mb-4"></i>
-                    <h4 class="text-lg font-semibold mb-2">Email</h4>
-                    <a href="mailto:emrlylk4225@gmail.com" class="text-slate-400 hover:text-secondary transition-colors">
-                        emrlylk4225@gmail.com
-                    </a>
-                </div>
-
-                <div class="bg-dark-light p-8 rounded-2xl border border-primary/20 hover:border-primary hover:-translate-y-2 transition-all">
-                    <i class="fas fa-map-marker-alt text-4xl text-primary mb-4"></i>
-                    <h4 class="text-lg font-semibold mb-2" data-tr="contact_location" data-en="Location">Konum</h4>
-                    <p class="text-slate-400" data-tr="contact_location_value" data-en="Eskisehir, Turkey">Eskişehir, Türkiye</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-dark-light border-t border-primary/20 py-8 text-center text-slate-400">
-        <p data-tr="footer_copyright" data-en="&copy; 2025 Emir Leylek. All rights reserved.">&copy; 2025 Emir Leylek. Tüm hakları saklıdır.</p>
     </footer>
 
-    <style>
-        @keyframes fade-in {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in { animation: fade-in 1s ease; }
-        .animate-fade-in-delay-1 { animation: fade-in 1s ease 0.2s both; }
-        .animate-fade-in-delay-2 { animation: fade-in 1s ease 0.4s both; }
-        .animate-fade-in-delay-3 { animation: fade-in 1s ease 0.6s both; }
-    </style>
-
-    <script>
-        // Language Select
-        let currentLang = 'en';
-        const langSelect = document.getElementById('lang-select');
-        
-        const translations = {
-            tr: {
-                nav_home: 'Ana Sayfa',
-                nav_about: 'Hakkımda',
-                nav_skills: 'Yetenekler',
-                nav_experience: 'Deneyim',
-                nav_projects: 'Projeler',
-                nav_contact: 'İletişim',
-                hero_subtitle: 'Backend Developer',
-                hero_description: 'Ölçeklenebilir ve güvenilir backend sistemleri geliştiriyorum. .NET Core, mikroservis mimarisi ve modern teknolojiler konusunda uzmanlaşmış bir yazılım geliştiricisiyim.',
-                about_title: 'Hakkımda',
-                about_role: 'Backend Developer',
-                about_p1: 'Eskişehir Osmangazi Üniversitesi Bilgisayar Mühendisliği mezunuyum. .NET Core ile backend sistemleri geliştirme konusunda pratik deneyime sahibim.',
-                about_p2: 'Clean Architecture, Domain-Driven Design (DDD) ve modern yazılım geliştirme prensipleriyle ölçeklenebilir, sürdürülebilir ve test edilebilir uygulamalar geliştiriyorum.',
-                about_p3: 'Akıllı şehir çözümleri, coğrafi bilgi sistemleri ve ödeme sistemleri gibi gerçek dünya problemlerine çözümler üretiyorum.',
-                stat_experience: 'Yıl Deneyim',
-                stat_projects: 'Proje',
-                stat_technologies: 'Teknoloji',
-                stat_success: 'Başarı',
-                skills_title: 'Teknik Yetenekler',
-                experience_title: 'İş Deneyimi',
-                exp1_title: 'Backend Developer',
-                exp1_company: 'Piton Technology - Eskişehir',
-                exp1_date: 'Temmuz 2024 - Devam Ediyor',
-                exp1_desc1: 'Akıllı şehir çözümleri, CBS ve ödeme sistemleri için ölçeklenebilir web uygulamaları tasarladım',
-                exp1_desc2: '.NET Core, EF Core, ABP Framework ve Clean Architecture kullanarak yanıt süresini %40 iyileştirdim',
-                exp1_desc3: 'Redis caching ve Elastic Search ile performans optimizasyonu sağladım',
-                exp1_desc4: 'RabbitMQ ile asenkron mesaj pipeline\'ları oluşturarak günde on binlerce mesaj işledim',
-                exp1_desc5: 'DDD ve Repository Pattern ile temiz ve sürdürülebilir kod tabanları oluşturdum',
-                exp2_title: 'Backend Developer Intern',
-                exp2_company: 'Piton Technology - Eskişehir',
-                exp2_date: 'Mayıs 2024 - Temmuz 2024',
-                exp2_desc1: 'Modüler ve güvenli banka yönetim sistemi geliştirdim',
-                exp2_desc2: '.NET Core, ABP Framework, SQL Server, Redis ve Elastic Search kullandım',
-                exp2_desc3: 'Banka işlem yönetimini kolaylaştıran admin paneli geliştirdim',
-                exp3_title: 'Backend Developer Intern',
-                exp3_company: 'Metasoft - Eskişehir',
-                exp3_date: 'Ocak 2024 - Şubat 2024',
-                exp3_desc1: '.NET Core, SQL, HTML, CSS ve JavaScript kullanarak değerlendirme portalı geliştirdim',
-                exp3_desc2: 'Müşteri geri bildirim verilerini analiz ederek sistem iyileştirmeleri önerdim',
-                exp4_title: 'Backend Developer Intern',
-                exp4_company: 'Selçuk Üniversitesi - Konya',
-                exp4_date: 'Ocak 2023 - Şubat 2023',
-                exp4_desc1: '.NET Core ve SQL kullanarak kapsamlı araç kiralama uygulaması geliştirdim',
-                projects_title: 'Projeler',
-                project1_title: 'Öğrenci Bilgi Sistemi',
-                project1_desc: 'Öğrenciler ve öğretim görevlileri için ders programları, sınav sonuçları ve devam durumu bilgilerini anlık olarak sunan portal.',
-                project2_title: 'Oyun Merkezi Bilgi Sistemi',
-                project2_desc: 'Oyun merkezi operatörleri için kiralanan bilgisayarları yönetme, kiralama sürelerini takip etme ve müşteri siparişlerini işleme sistemi.',
-                project2_tag: 'İş Yönetimi',
-                project3_title: 'Veteriner Bilgi Sistemi',
-                project3_desc: 'Veterinerlerin hasta kayıtlarını ve iş operasyonlarını yönetmelerine yardımcı olan masaüstü uygulaması.',
-                contact_title: 'İletişim',
-                contact_description: 'Projeleriniz için benimle iletişime geçebilirsiniz. Yeni fırsatlar ve işbirlikleri için her zaman açığım.',
-                contact_location: 'Konum',
-                contact_location_value: 'Eskişehir, Türkiye',
-                footer_copyright: '&copy; 2025 Emir Leylek. Tüm hakları saklıdır.'
-            },
-            en: {
-                nav_home: 'Home',
-                nav_about: 'About',
-                nav_skills: 'Skills',
-                nav_experience: 'Experience',
-                nav_projects: 'Projects',
-                nav_contact: 'Contact',
-                hero_subtitle: 'Backend Developer',
-                hero_description: 'I develop scalable and reliable backend systems. I am a software developer specialized in .NET Core, microservice architecture and modern technologies.',
-                about_title: 'About Me',
-                about_role: 'Backend Developer',
-                about_p1: 'I graduated from Eskisehir Osmangazi University Computer Engineering. I have practical experience in developing backend systems with .NET Core.',
-                about_p2: 'I develop scalable, maintainable and testable applications with Clean Architecture, Domain-Driven Design (DDD) and modern software development principles.',
-                about_p3: 'I produce solutions to real-world problems such as smart city solutions, geographic information systems and payment systems.',
-                stat_experience: 'Years Experience',
-                stat_projects: 'Projects',
-                stat_technologies: 'Technologies',
-                stat_success: 'Success',
-                skills_title: 'Technical Skills',
-                experience_title: 'Work Experience',
-                exp1_title: 'Backend Developer',
-                exp1_company: 'Piton Technology - Eskisehir',
-                exp1_date: 'July 2024 - Present',
-                exp1_desc1: 'Designed scalable web applications for smart city solutions, GIS and payment systems',
-                exp1_desc2: 'Improved response time by 40% using .NET Core, EF Core, ABP Framework and Clean Architecture',
-                exp1_desc3: 'Optimized performance with Redis caching and Elastic Search',
-                exp1_desc4: 'Built asynchronous message pipelines with RabbitMQ, processing tens of thousands of messages daily',
-                exp1_desc5: 'Created clean and maintainable codebases with DDD and Repository Pattern',
-                exp2_title: 'Backend Developer Intern',
-                exp2_company: 'Piton Technology - Eskisehir',
-                exp2_date: 'May 2024 - July 2024',
-                exp2_desc1: 'Developed modular and secure bank management system',
-                exp2_desc2: 'Used .NET Core, ABP Framework, SQL Server, Redis and Elastic Search',
-                exp2_desc3: 'Developed admin panel that streamlines bank transaction management',
-                exp3_title: 'Backend Developer Intern',
-                exp3_company: 'Metasoft - Eskisehir',
-                exp3_date: 'January 2024 - February 2024',
-                exp3_desc1: 'Developed rating portal using .NET Core, SQL, HTML, CSS and JavaScript',
-                exp3_desc2: 'Analyzed customer feedback data and proposed system improvements',
-                exp4_title: 'Backend Developer Intern',
-                exp4_company: 'Selcuk University - Konya',
-                exp4_date: 'January 2023 - February 2023',
-                exp4_desc1: 'Developed comprehensive car rental application using .NET Core and SQL',
-                projects_title: 'Projects',
-                project1_title: 'Student Information System',
-                project1_desc: 'A portal that provides real-time information on course schedules, exam results and attendance status for students and faculty members.',
-                project2_title: 'Game Center Information System',
-                project2_desc: 'A system for game center operators to manage rented computers, track rental periods and process customer orders.',
-                project2_tag: 'Business Management',
-                project3_title: 'Veterinary Information System',
-                project3_desc: 'A desktop application that helps veterinarians manage patient records and business operations.',
-                contact_title: 'Contact',
-                contact_description: 'You can contact me for your projects. I am always open to new opportunities and collaborations.',
-                contact_location: 'Location',
-                contact_location_value: 'Eskisehir, Turkey',
-                footer_copyright: '&copy; 2025 Emir Leylek. All rights reserved.'
-            }
-        };
-        
-        function switchLanguage(lang) {
-            currentLang = lang;
-            
-            document.querySelectorAll('[data-tr]').forEach(element => {
-                const key = element.getAttribute('data-tr');
-                if (translations[currentLang][key]) {
-                    element.innerHTML = translations[currentLang][key];
-                }
-            });
-        }
-        
-        langSelect.addEventListener('change', (e) => {
-            switchLanguage(e.target.value);
-        });
-
-        // Set initial language to English on page load
-        window.addEventListener('DOMContentLoaded', () => {
-            switchLanguage('en');
-        });
-        
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-
-        // Three.js 3D Animation
-        const script = document.createElement('script');
-        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-        script.onload = () => {
-            const canvas = document.getElementById('hero-canvas');
-            const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-            
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-            camera.position.z = 5;
-
-            // Create particles
-            const particlesGeometry = new THREE.BufferGeometry();
-            const particlesCount = 1500;
-            const posArray = new Float32Array(particlesCount * 3);
-            
-            for(let i = 0; i < particlesCount * 3; i++) {
-                posArray[i] = (Math.random() - 0.5) * 15;
-            }
-            
-            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-            
-            const particlesMaterial = new THREE.PointsMaterial({
-                size: 0.02,
-                color: 0x2563eb,
-                transparent: true,
-                opacity: 0.8,
-                blending: THREE.AdditiveBlending
-            });
-            
-            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
-            scene.add(particlesMesh);
-
-            // Create floating geometric shapes
-            const geometries = [
-                new THREE.IcosahedronGeometry(0.3, 0),
-                new THREE.OctahedronGeometry(0.3, 0),
-                new THREE.TetrahedronGeometry(0.3, 0)
-            ];
-
-            const shapes = [];
-            for(let i = 0; i < 8; i++) {
-                const geometry = geometries[Math.floor(Math.random() * geometries.length)];
-                const material = new THREE.MeshBasicMaterial({
-                    color: i % 2 === 0 ? 0x2563eb : 0x0ea5e9,
-                    wireframe: true,
-                    transparent: true,
-                    opacity: 0.3
-                });
-                const mesh = new THREE.Mesh(geometry, material);
-                
-                mesh.position.x = (Math.random() - 0.5) * 10;
-                mesh.position.y = (Math.random() - 0.5) * 10;
-                mesh.position.z = (Math.random() - 0.5) * 5;
-                
-                mesh.rotation.x = Math.random() * Math.PI;
-                mesh.rotation.y = Math.random() * Math.PI;
-                
-                mesh.userData = {
-                    rotationSpeed: {
-                        x: (Math.random() - 0.5) * 0.02,
-                        y: (Math.random() - 0.5) * 0.02,
-                        z: (Math.random() - 0.5) * 0.02
-                    },
-                    floatSpeed: Math.random() * 0.5 + 0.5,
-                    floatOffset: Math.random() * Math.PI * 2
-                };
-                
-                shapes.push(mesh);
-                scene.add(mesh);
-            }
-
-            // Mouse movement effect
-            let mouseX = 0;
-            let mouseY = 0;
-            
-            document.addEventListener('mousemove', (e) => {
-                mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-                mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
-            });
-
-            // Animation loop
-            let time = 0;
-            function animate() {
-                requestAnimationFrame(animate);
-                time += 0.01;
-
-                // Rotate particles
-                particlesMesh.rotation.y += 0.0005;
-                particlesMesh.rotation.x += 0.0003;
-
-                // Animate shapes
-                shapes.forEach((shape, index) => {
-                    shape.rotation.x += shape.userData.rotationSpeed.x;
-                    shape.rotation.y += shape.userData.rotationSpeed.y;
-                    shape.rotation.z += shape.userData.rotationSpeed.z;
-                    
-                    shape.position.y += Math.sin(time * shape.userData.floatSpeed + shape.userData.floatOffset) * 0.001;
-                });
-
-                // Mouse interaction
-                camera.position.x += (mouseX * 0.5 - camera.position.x) * 0.05;
-                camera.position.y += (mouseY * 0.5 - camera.position.y) * 0.05;
-                camera.lookAt(scene.position);
-
-                renderer.render(scene, camera);
-            }
-
-            animate();
-
-            // Handle resize
-            window.addEventListener('resize', () => {
-                camera.aspect = window.innerWidth / window.innerHeight;
-                camera.updateProjectionMatrix();
-                renderer.setSize(window.innerWidth, window.innerHeight);
-            });
-
-            // Cleanup on page navigation
-            window.addEventListener('beforeunload', () => {
-                renderer.dispose();
-                particlesGeometry.dispose();
-                particlesMaterial.dispose();
-                shapes.forEach(shape => {
-                    shape.geometry.dispose();
-                    shape.material.dispose();
-                });
-            });
-        };
-        document.head.appendChild(script);
-    </script>
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/main.js"></script>
 </body>
-
 </html>
-
-
-
-
-
-
