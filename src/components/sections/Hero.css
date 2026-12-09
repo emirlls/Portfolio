@@ -1,9 +1,9 @@
 .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
     align-items: center;
     gap: var(--space-8);
-    min-height: min(52rem, calc(92svh - var(--header-height)));
+    min-height: min(48rem, calc(88svh - var(--header-height)));
     padding-block: var(--space-8);
 }
 
@@ -47,15 +47,63 @@
     margin-top: var(--space-6);
 }
 
+/* Portrait with a soft accent glow behind it. */
+.hero__portrait {
+    position: relative;
+    justify-self: end;
+    width: min(100%, 22rem);
+}
+
+.hero__portrait::before {
+    content: "";
+    position: absolute;
+    inset: -14% -18%;
+    z-index: -1;
+    background: radial-gradient(closest-side, var(--color-glow), transparent);
+    pointer-events: none;
+}
+
+.hero__portrait img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 18%;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-media);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero__portrait {
+        animation: portrait-in 0.8s var(--ease-out) 0.1s both;
+    }
+}
+
+@keyframes portrait-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
 @media (max-width: 1024px) {
     .hero {
         grid-template-columns: 1fr;
-        gap: var(--space-7);
+        gap: var(--space-6);
         min-height: auto;
-        padding-block: var(--space-8) var(--space-9);
+        padding-block: var(--space-7) var(--space-8);
     }
 
-    .hero .trace {
-        max-width: 36rem;
+    .hero__portrait {
+        order: -1;
+        justify-self: start;
+        width: 8.5rem;
+    }
+
+    .hero__portrait img {
+        aspect-ratio: 1;
+        object-position: center 22%;
+        border-radius: 999px;
     }
 }

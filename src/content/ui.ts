@@ -30,11 +30,7 @@ export const ui = {
     },
     hero: {
         seeProjects: { tr: "Projeleri incele", en: "See projects" },
-        sendEmail: { tr: "E-posta gönder", en: "Send an email" },
-        traceCaption: {
-            tr: "VitalLink'te bir isteğin yolculuğu: kimlik doğrulama, önbellek, sorgu, olay.",
-            en: "One request through VitalLink: authentication, cache, query, event."
-        }
+        sendEmail: { tr: "E-posta gönder", en: "Send an email" }
     },
     about: {
         photoAlt: { tr: "Emir Leylek'in portresi", en: "Portrait of Emir Leylek" }

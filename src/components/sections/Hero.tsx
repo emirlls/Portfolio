@@ -1,7 +1,7 @@
 import { profile } from "../../content/profile";
 import { ui } from "../../content/ui";
 import { useLanguage } from "../../i18n/LanguageContext";
-import { RequestTrace } from "./RequestTrace";
+import { asset } from "../../lib/asset";
 import "./Hero.css";
 
 export function Hero() {
@@ -23,7 +23,16 @@ export function Hero() {
                 </div>
             </div>
 
-            <RequestTrace caption={t(ui.hero.traceCaption)} />
+            <div className="hero__portrait">
+                <img
+                    src={asset(profile.photo)}
+                    alt={t(ui.about.photoAlt)}
+                    width="640"
+                    height="802"
+                    fetchPriority="high"
+                    decoding="async"
+                />
+            </div>
         </section>
     );
 }
