@@ -3,7 +3,7 @@ import type { SkillGroup } from "./types";
 export const skillGroups: SkillGroup[] = [
     {
         name: { tr: "Backend", en: "Backend" },
-        items: ["C#", ".NET 10", "ASP.NET Core", "ABP Framework", "EF Core", "Dapper", "OpenIddict", "SignalR"]
+        items: ["C#", ".NET 10", "ASP.NET Core", "ABP Framework", "EF Core", "Dapper", "gRPC", "MQTT", "OpenIddict"]
     },
     {
         name: { tr: "Veri", en: "Data" },
@@ -22,7 +22,7 @@ export const skillGroups: SkillGroup[] = [
     },
     {
         name: { tr: "Mesajlaşma", en: "Messaging" },
-        items: ["RabbitMQ", "Distributed Event Bus", "Server-Sent Events"]
+        items: ["RabbitMQ", "Distributed Event Bus", "Server-Sent Events", "SignalR"]
     },
     {
         name: { tr: "Yapay zekâ", en: "AI" },
