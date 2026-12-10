@@ -10,7 +10,7 @@ export const experience: ExperienceEntry[] = [
         highlights: {
             tr: [
                 "Akıllı şehir, CBS ve ödeme sistemleri için ölçeklenebilir web uygulamaları tasarladım.",
-                ".NET Core, EF Core, ABP Framework ve Clean Architecture ile yanıt sürelerini %40 iyileştirdim.",
+                ".NET Core, EF Core, ABP Framework ve Clean Architecture ile yanıt sürelerini iyileştirdim.",
                 "Redis önbellekleme ve Elasticsearch ile arama ve okuma performansını artırdım.",
                 "RabbitMQ ile günde on binlerce mesaj işleyen asenkron pipeline'lar kurdum.",
                 "DDD ve Repository Pattern ile sürdürülebilir kod tabanları oluşturdum."
