@@ -14,7 +14,7 @@ export const profile: Profile = {
     },
     about: {
         tr: [
-            "Eskişehir Osmangazi Üniversitesi Bilgisayar Mühendisliği mezunuyum. Şimdiye dek akıllı şehirler, coğrafi bilgi sistemleri ve ödeme sistemleri üzerinde backend geliştiricisi olarak çalıştım.",
+            "Eskişehir Osmangazi Üniversitesi Bilgisayar Mühendisliği mezunuyum. Bugüne kadar akıllı şehirler, coğrafi bilgi sistemleri ve ödeme sistemleri üzerinde backend geliştiricisi olarak çalıştım.",
             "İşimin merkezinde .NET ve ABP Framework var. Alanı Domain-Driven Design ile modelliyor; Redis, Elasticsearch ve RabbitMQ ile hızlandırıp ölçekliyorum. Bir servisin bugün çalışması kadar iki yıl sonra da kolayca okunabilmesini önemsiyorum.",
             "Son dönemde yerelde çalışan dil modelleriyle ürünler geliştiriyorum. CareerPilot'ta Ollama ve pgvector ile verinin dışarı çıkmadığı bir CV analizi ve iş eşleştirme altyapısı kurdum. Arayüzde React ve TypeScript, mobilde Flutter kullanıyorum."
         ],
