@@ -5,16 +5,16 @@ export const profile: Profile = {
     email: "emrlylk4225@gmail.com",
     photo: "images/profile.webp",
     role: {
-        tr: ".NET backend geliştiricisi, Eskişehir",
-        en: ".NET backend developer, Eskişehir"
+        tr: ".NET Backend Mühendisi",
+        en: ".NET Backend Engineer"
     },
     pitch: {
-        tr: "Hızlı, okunabilir ve uzun ömürlü backend servisleri yazıyorum. Alanı DDD ile modelliyor, sistemi önbellek ve mesaj kuyruklarıyla ölçekliyorum.",
-        en: "I write fast, readable and long-lived backend services. I model the domain with DDD and scale the system with caches and message queues."
+        tr: ".NET Core, EF Core, ABP Framework, PostgreSQL, Redis, RabbitMQ, SignalR ve Elasticsearch kullanarak ölçeklenebilir dağıtık sistemler geliştirme konusunda uygulamalı deneyime sahip Backend Mühendisiyim. Clean Architecture, Domain-Driven Design (DDD) ve Event-Driven mimari prensiplerini uygulayarak kurumsal ulaşım, bankacılık ve akıllı şehir platformlarında çalıştım.",
+        en: "Backend Engineer with hands-on experience building scalable distributed systems using .NET Core, EF Core, ABP Framework, PostgreSQL, Redis, RabbitMQ, SignalR and Elasticsearch. Experienced in enterprise-grade transportation, banking and smart city platforms while applying Clean Architecture, Domain-Driven Design (DDD) and event-driven architecture principles."
     },
     about: {
         tr: [
-            "Eskişehir Osmangazi Üniversitesi Bilgisayar Mühendisliği mezunuyum. Temmuz 2024'ten Kasım 2026'ya kadar Piton Technology'de akıllı şehir, coğrafi bilgi ve ödeme sistemleri üzerinde backend geliştiricisi olarak çalıştım.",
+            "Eskişehir Osmangazi Üniversitesi Bilgisayar Mühendisliği mezunuyum. Şimdiye dek akıllı şehirler, coğrafi bilgi sistemleri ve ödeme sistemleri üzerinde backend geliştiricisi olarak çalıştım.",
             "İşimin merkezinde .NET ve ABP Framework var. Alanı Domain-Driven Design ile modelliyor; Redis, Elasticsearch ve RabbitMQ ile hızlandırıp ölçekliyorum. Bir servisin bugün çalışması kadar iki yıl sonra da kolayca okunabilmesini önemsiyorum.",
             "Son dönemde yerelde çalışan dil modelleriyle ürünler geliştiriyorum. CareerPilot'ta Ollama ve pgvector ile verinin dışarı çıkmadığı bir CV analizi ve iş eşleştirme altyapısı kurdum. Arayüzde React ve TypeScript, mobilde Flutter kullanıyorum."
         ],
@@ -40,8 +40,8 @@ export const profile: Profile = {
         {
             label: { tr: "Odak", en: "Focus" },
             value: {
-                tr: "Modüler monolit, multi-tenant SaaS, yerel LLM",
-                en: "Modular monoliths, multi-tenant SaaS, local LLMs"
+                tr: "Microservice, multi-tenant SaaS, yerel LLM",
+                en: "Microservice, multi-tenant SaaS, local LLMs"
             }
         }
     ],

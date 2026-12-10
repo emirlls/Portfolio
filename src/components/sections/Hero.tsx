@@ -17,7 +17,7 @@ export function Hero() {
                     <a className="button button--primary" href="#projects">
                         {t(ui.hero.seeProjects)}
                     </a>
-                    <a className="button button--ghost" href={`mailto:${profile.email}`}>
+                    <a className="button button--ghost" href="#contact">
                         {t(ui.hero.sendEmail)}
                     </a>
                 </div>

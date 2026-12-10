@@ -54,7 +54,10 @@ export const projects: Project[] = [
             en: "Players join through an invite link, the pitch is arranged by drag and drop on real formations, and teammates vote on each other's skills. It suggests the best starting eleven for whoever shows up using the Hungarian algorithm."
         },
         stack: ["ABP 10.3", "PostgreSQL", "SignalR", "MinIO", "React 19"],
-        links: [],
+        links: [
+            { label: backend, href: repo("squadforge-admin-api") },
+            { label: webClient, href: repo("squadforge-ui") }
+        ],
         signature: "lineup.suggest(tonight) // hungarian",
         screenshots: [
             { file: "player-card", caption: { tr: "Oylarla şekillenen oyuncu kartı", en: "Player card shaped by votes" } },
@@ -129,6 +132,13 @@ export const projects: Project[] = [
             { label: mobile, href: repo("KatKat-Mobile") }
         ],
         signature: "tenant.reserve(\"meeting-room\")",
-        screenshots: []
+        screenshots: [
+            { file: "leaderboard", caption: { tr: "KatKat Score liderlik tablosu", en: "KatKat Score leaderboard" } },
+            { file: "neighbor-requests", caption: { tr: "Komşu yardımlaşma talepleri", en: "Neighbour help requests" } },
+            { file: "issues", caption: { tr: "Arıza bildirimi ve takibi", en: "Issue reporting and tracking" } },
+            { file: "expenses", caption: { tr: "Ortak giderler ve daire payları", en: "Shared expenses and flat shares" } },
+            { file: "reservations", caption: { tr: "Otopark ve ortak alan rezervasyonu", en: "Parking and common area booking" } },
+            { file: "sos", caption: { tr: "SOS ve canlı kat matrisi", en: "SOS and live floor matrix" } }
+        ]
     }
 ];
