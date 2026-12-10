@@ -9,8 +9,8 @@ export const profile: Profile = {
         en: ".NET Backend Engineer"
     },
     pitch: {
-        tr: ".NET Core, EF Core, ABP Framework, PostgreSQL, Redis, RabbitMQ, SignalR ve Elasticsearch kullanarak ölçeklenebilir dağıtık sistemler geliştirme konusunda uygulamalı deneyime sahip Backend Mühendisiyim. Clean Architecture, Domain-Driven Design (DDD) ve Event-Driven mimari prensiplerini uygulayarak kurumsal ulaşım, bankacılık ve akıllı şehir platformlarında çalıştım.",
-        en: "Backend Engineer with hands-on experience building scalable distributed systems using .NET Core, EF Core, ABP Framework, PostgreSQL, Redis, RabbitMQ, SignalR and Elasticsearch. Experienced in enterprise-grade transportation, banking and smart city platforms while applying Clean Architecture, Domain-Driven Design (DDD) and event-driven architecture principles."
+        tr: ".NET Core, EF Core, ABP Framework, PostgreSQL, Redis, RabbitMQ, SignalR ve Elasticsearch kullanarak ölçeklenebilir dağıtık sistemler geliştirme konusunda uygulamalı deneyime sahip Backend Mühendisiyim. Clean Architecture, Domain-Driven Design (DDD) ve Event-Driven mimari prensiplerini uygulayarak kurumsal ulaşım, akıllı şehir ve bankacılık platformlarında çalıştım.",
+        en: "Backend Engineer with hands-on experience building scalable distributed systems using .NET Core, EF Core, ABP Framework, PostgreSQL, Redis, RabbitMQ, SignalR and Elasticsearch. Experienced in enterprise-grade transportation, smart city and banking platforms while applying Clean Architecture, Domain-Driven Design (DDD) and event-driven architecture principles."
     },
     about: {
         tr: [
