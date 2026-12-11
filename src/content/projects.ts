@@ -4,6 +4,7 @@ const backend: Localized = { tr: "Backend", en: "Backend" };
 const webClient: Localized = { tr: "Arayüz", en: "Web client" };
 const mobile: Localized = { tr: "Mobil", en: "Mobile" };
 const github: Localized = { tr: "GitHub", en: "GitHub" };
+const liveSite: Localized = { tr: "Canlı site", en: "Live site" };
 
 const repo = (name: string) => `https://github.com/emirlls/${name}`;
 
@@ -28,6 +29,7 @@ export const projects: Project[] = [
         },
         stack: [".NET 10", "ABP 10.3", "PostgreSQL + pgvector", "FastAPI", "Ollama (Qwen3)", "React 19", "TanStack Query", "SSE"],
         links: [
+            { label: liveSite, href: "https://termorai.emirleylek.com.tr/" },
             { label: backend, href: repo("termorai") },
             { label: webClient, href: repo("termorai-ui") }
         ],
@@ -55,6 +57,7 @@ export const projects: Project[] = [
         },
         stack: [".NET 10", "ABP 10.3", "PostgreSQL + pgvector", "FastAPI", "Ollama (Qwen3)", "React 19", "SSE"],
         links: [
+            { label: liveSite, href: "https://careerpilot.com.tr/" },
             { label: backend, href: repo("career-pilot") },
             { label: webClient, href: repo("career-pilot-ui") }
         ],
@@ -82,6 +85,7 @@ export const projects: Project[] = [
         },
         stack: [".NET 10", "ABP 10.3", "PostgreSQL + PostGIS", "OpenIddict", "React 19", "MapLibre", "SSE"],
         links: [
+            { label: liveSite, href: "https://sinyalio.emirleylek.com.tr/" },
             { label: backend, href: repo("sinyalio") },
             { label: webClient, href: repo("sinyalio-ui") }
         ],
@@ -111,6 +115,7 @@ export const projects: Project[] = [
         },
         stack: ["ABP 10.3", "PostgreSQL", "SignalR", "MinIO", "React 19"],
         links: [
+            { label: liveSite, href: "https://squadforge.com.tr/" },
             { label: backend, href: repo("squadforge-admin-api") },
             { label: webClient, href: repo("squadforge-ui") }
         ],
