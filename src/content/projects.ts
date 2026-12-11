@@ -4,6 +4,7 @@ const backend: Localized = { tr: "Backend", en: "Backend" };
 const webClient: Localized = { tr: "Arayüz", en: "Web client" };
 const mobile: Localized = { tr: "Mobil", en: "Mobile" };
 const github: Localized = { tr: "GitHub", en: "GitHub" };
+const liveSite: Localized = { tr: "Canlı site", en: "Live site" };
 
 const repo = (name: string) => `https://github.com/emirlls/${name}`;
 
@@ -15,9 +16,37 @@ const repo = (name: string) => `https://github.com/emirlls/${name}`;
  */
 export const projects: Project[] = [
     {
+        id: "termorai",
+        name: "Termorai",
+        featured: true,
+        summary: {
+            tr: "Sözleşmeleri okuyan, riskleri işaretleyen ve yükümlülükleri takip eden çok kiracılı sözleşme zekâsı platformu.",
+            en: "A multi-tenant contract intelligence platform that reads contracts, flags risks and tracks obligations."
+        },
+        description: {
+            tr: "PDF ve DOCX sözleşmelerden taraflar, tarihler, yenileme ve ödeme gibi alanları sayfa atıflı kanıtıyla çıkarıyor; yapılandırılabilir kurallarla risk bulguları üretiyor, sürümleri karşılaştırıyor ve yükümlülük takvimi tutuyor. Hibrit arama ve yalnızca belge metninden kaynak göstererek yanıt veren bir asistan var. Yapay zekâ yerelde çalışıyor ve her değer insan onayına kadar öneri olarak kalıyor.",
+            en: "It extracts fields such as parties, dates, renewal and payment from PDF and DOCX contracts, each with page-cited evidence; produces risk findings from configurable rules, compares versions and keeps an obligation calendar. Hybrid search and an assistant that answers only from the document text, citing its sources. The AI runs locally and every value stays a suggestion until a person approves it."
+        },
+        stack: [".NET 10", "ABP 10.3", "PostgreSQL + pgvector", "FastAPI", "Ollama (Qwen3)", "React 19", "TanStack Query", "SSE"],
+        links: [
+            { label: liveSite, href: "https://termorai.emirleylek.com.tr/" },
+            { label: backend, href: repo("termorai") },
+            { label: webClient, href: repo("termorai-ui") }
+        ],
+        signature: "extract(contract).renewal // p. 4",
+        screenshots: [
+            { file: "overview", caption: { tr: "Çalışma alanı özeti", en: "Workspace overview" } },
+            { file: "extracted-fields", caption: { tr: "Kanıtıyla çıkarılan alanlar", en: "Extracted fields with evidence" } },
+            { file: "evidence-viewer", caption: { tr: "Metinde vurgulanan kanıt", en: "Evidence highlighted in the text" } },
+            { file: "risk-findings", caption: { tr: "Risk bulguları", en: "Risk findings" } },
+            { file: "obligation-calendar", caption: { tr: "Yükümlülük takvimi", en: "Obligation calendar" } },
+            { file: "documents", caption: { tr: "Belgeler ve işleme hattı", en: "Documents and processing pipeline" } },
+            { file: "assistant", caption: { tr: "Kaynak gösteren sözleşme asistanı", en: "Contract assistant with sources" } }
+        ]
+    },
+    {
         id: "careerpilot",
         name: "CareerPilot",
-        featured: true,
         summary: {
             tr: "Şirketlerle iş arayanları buluşturan, yapay zekâ destekli işe alım ve kariyer platformu.",
             en: "An AI-assisted recruitment and career platform that connects companies with job seekers."
@@ -28,6 +57,7 @@ export const projects: Project[] = [
         },
         stack: [".NET 10", "ABP 10.3", "PostgreSQL + pgvector", "FastAPI", "Ollama (Qwen3)", "React 19", "SSE"],
         links: [
+            { label: liveSite, href: "https://careerpilot.com.tr/" },
             { label: backend, href: repo("career-pilot") },
             { label: webClient, href: repo("career-pilot-ui") }
         ],
@@ -43,6 +73,36 @@ export const projects: Project[] = [
         ]
     },
     {
+        id: "sinyalio",
+        name: "Sinyalio",
+        summary: {
+            tr: "Vatandaşların çevresindeki sorunları haritada bildirdiği ve benzer bildirimlerin ortak sinyallerde birleştiği platform.",
+            en: "A civic platform where people report local problems on a map and similar reports merge into shared signals."
+        },
+        description: {
+            tr: "Aynı kategoride, yakın konum ve zamandaki bildirimler PostGIS mesafe sorgusu ve pg_trgm benzerliğiyle tek bir sinyalde toplanıyor. Otomatik tarama, moderasyon kuyruğu, katılım oyları, takip bildirimleri ve SSE ile canlı güncelleme var.",
+            en: "Reports in the same category, close in place and time, are merged into one signal with PostGIS distance queries and pg_trgm similarity. Automatic screening, a moderation queue, participation votes, follow notifications and live updates over SSE."
+        },
+        stack: [".NET 10", "ABP 10.3", "PostgreSQL + PostGIS", "OpenIddict", "React 19", "MapLibre", "SSE"],
+        links: [
+            { label: liveSite, href: "https://sinyalio.emirleylek.com.tr/" },
+            { label: backend, href: repo("sinyalio") },
+            { label: webClient, href: repo("sinyalio-ui") }
+        ],
+        signature: "signal.reports.count // 14",
+        screenshots: [
+            { file: "home", caption: { tr: "Şehir haritası ve son sinyaller", en: "City map and latest signals" } },
+            { file: "explore", caption: { tr: "Keşfet haritası", en: "Explore map" } },
+            { file: "explore-heat", caption: { tr: "Isı haritası görünümü", en: "Heat map view" } },
+            { file: "signal", caption: { tr: "Sinyal detayı ve katılım", en: "Signal detail and participation" } },
+            { file: "new-report", caption: { tr: "Sorun bildirme", en: "Reporting a problem" } },
+            { file: "following", caption: { tr: "Takip edilen sinyaller", en: "Followed signals" } },
+            { file: "moderation", caption: { tr: "Moderasyon kuyruğu", en: "Moderation queue" } },
+            { file: "admin-dashboard", caption: { tr: "Platform paneli", en: "Platform dashboard" } },
+            { file: "mobile-signal", caption: { tr: "Mobil sinyal detayı", en: "Signal detail on mobile" } }
+        ]
+    },
+    {
         id: "squadforge",
         name: "SquadForge",
         summary: {
@@ -55,6 +115,7 @@ export const projects: Project[] = [
         },
         stack: ["ABP 10.3", "PostgreSQL", "SignalR", "MinIO", "React 19"],
         links: [
+            { label: liveSite, href: "https://squadforge.com.tr/" },
             { label: backend, href: repo("squadforge-admin-api") },
             { label: webClient, href: repo("squadforge-ui") }
         ],
@@ -96,25 +157,6 @@ export const projects: Project[] = [
         ]
     },
     {
-        id: "vitallink",
-        name: "VitalLink",
-        summary: {
-            tr: "Kan ve trombosit bağışını hızlandıran olay güdümlü bir backend.",
-            en: "An event-driven backend that speeds up blood and platelet donation."
-        },
-        description: {
-            tr: "Bağışçıları ihtiyaç sahipleriyle konuma göre eşleştiriyor. Kimlik doğrulama OpenIddict ile, uç noktalar rate limiting ile korunuyor.",
-            en: "It matches donors with people in need by location. OpenIddict handles authentication and rate limiting protects the endpoints."
-        },
-        stack: [".NET 10", "ABP", "DDD", "OpenIddict", "Event Bus"],
-        links: [{ label: github, href: repo("VitalLink") }],
-        signature: "donors.nearby(radius: 5km)",
-        screenshots: [
-            { file: "mobile", caption: { tr: "Yakındaki acil kan ihtiyacı bildirimleri", en: "Nearby urgent blood requests" } },
-            { file: "web-dashboard", caption: { tr: "Web paneli", en: "Web dashboard" } }
-        ]
-    },
-    {
         id: "katkat",
         name: "KatKat",
         summary: {
@@ -139,6 +181,25 @@ export const projects: Project[] = [
             { file: "expenses", caption: { tr: "Ortak giderler ve daire payları", en: "Shared expenses and flat shares" } },
             { file: "reservations", caption: { tr: "Otopark ve ortak alan rezervasyonu", en: "Parking and common area booking" } },
             { file: "sos", caption: { tr: "SOS ve canlı kat matrisi", en: "SOS and live floor matrix" } }
+        ]
+    },
+    {
+        id: "vitallink",
+        name: "VitalLink",
+        summary: {
+            tr: "Kan ve trombosit bağışını hızlandıran olay güdümlü bir backend.",
+            en: "An event-driven backend that speeds up blood and platelet donation."
+        },
+        description: {
+            tr: "Bağışçıları ihtiyaç sahipleriyle konuma göre eşleştiriyor. Kimlik doğrulama OpenIddict ile, uç noktalar rate limiting ile korunuyor.",
+            en: "It matches donors with people in need by location. OpenIddict handles authentication and rate limiting protects the endpoints."
+        },
+        stack: [".NET 10", "ABP", "DDD", "OpenIddict", "Event Bus"],
+        links: [{ label: github, href: repo("VitalLink") }],
+        signature: "donors.nearby(radius: 5km)",
+        screenshots: [
+            { file: "mobile", caption: { tr: "Yakındaki acil kan ihtiyacı bildirimleri", en: "Nearby urgent blood requests" } },
+            { file: "web-dashboard", caption: { tr: "Web paneli", en: "Web dashboard" } }
         ]
     }
 ];

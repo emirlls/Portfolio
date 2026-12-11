@@ -16,7 +16,7 @@ export const profile: Profile = {
         tr: [
             "Eskişehir Osmangazi Üniversitesi Bilgisayar Mühendisliği mezunuyum. Bugüne kadar akıllı şehirler, coğrafi bilgi sistemleri ve ödeme sistemleri üzerinde backend geliştiricisi olarak çalıştım.",
             "İşimin merkezinde .NET ve ABP Framework var. Alanı Domain-Driven Design ile modelliyor; Redis, Elasticsearch ve RabbitMQ ile hızlandırıp ölçekliyorum. Bir servisin bugün çalışması kadar iki yıl sonra da kolayca okunabilmesini önemsiyorum.",
-            "Son dönemde yerelde çalışan dil modelleriyle ürünler geliştiriyorum. CareerPilot'ta Ollama ve pgvector ile verinin dışarı çıkmadığı bir CV analizi ve iş eşleştirme altyapısı kurdum. Arayüzde React ve TypeScript, mobilde Flutter kullanıyorum."
+            "AI Native yazılım geliştirme yaklaşımını benimseyerek, yapay zekâyı hem geliştirme süreçlerime hem de ürün mimarilerine entegre ediyorum. LLM, RAG ve AI iş akışları üzerine çalışarak bağımsız ve ölçeklenebilir AI destekli ürünler geliştiriyorum."
         ],
         en: [
             "I studied Computer Engineering at Eskişehir Osmangazi University. From July 2024 to November 2026 I worked as a backend developer at Piton Technology on smart city, geographic information and payment systems.",
