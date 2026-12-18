@@ -16,9 +16,37 @@ const repo = (name: string) => `https://github.com/emirlls/${name}`;
  */
 export const projects: Project[] = [
     {
+        id: "embarance",
+        name: "Embarance",
+        featured: true,
+        summary: {
+            tr: "Sigorta şirketlerinin hasar dosyalarını okuyan, eksik belge ve tutarsızlıkları işaretleyen çok kiracılı hasar operasyon platformu.",
+            en: "A multi-tenant claim operations platform for insurers that reads claim files and flags missing documents and inconsistencies."
+        },
+        description: {
+            tr: "Kaza tespit tutanağı, ruhsat, poliçe ve fatura gibi belgelerden plaka, tarih ve tutar gibi alanları yerel bir LLM ile çıkarıyor; her değeri okunduğu sayfa ve metinle birlikte gösteriyor. Eksik belgeleri ve belgeler arasında farklı çıkan değerleri bulup önem ve SLA'ya göre bir inceleme kuyruğuna alıyor. Son kararı her zaman bir kişi veriyor: alanlar onaylanıyor, düzeltiliyor ya da reddediliyor. Kurum bazlı roller, denetim kaydı ve hiçbir verinin dışarı gitmediği yerel yapay zekâ var.",
+            en: "It extracts fields such as plate, dates and amounts from accident reports, registrations, policies and invoices with a local LLM, and shows each value with the page and text it was read from. Missing documents and values that differ between documents go into a review queue ordered by severity and SLA. A person always makes the final call: every field is approved, corrected or rejected. Per-organization roles, an audit log, and local AI that sends no data outside."
+        },
+        stack: [".NET 10", "ABP 10.3", "PostgreSQL", "RabbitMQ", "FastAPI", "Tesseract OCR", "Ollama (Qwen3)", "React 19"],
+        links: [
+            { label: liveSite, href: "https://embarance.emirleylek.com.tr/" },
+            { label: backend, href: repo("embarance-api") },
+            { label: webClient, href: repo("embarance-ui") }
+        ],
+        signature: "claim.documents.missing // 2",
+        screenshots: [
+            { file: "dashboard", caption: { tr: "Hasar operasyonları paneli", en: "Claim operations dashboard" } },
+            { file: "claims", caption: { tr: "Hasar dosyaları ve SLA", en: "Claim files and SLA" } },
+            { file: "claim-overview", caption: { tr: "Kaynaklı dosya özeti", en: "Claim overview with sources" } },
+            { file: "document-review", caption: { tr: "Okunan alanlarla belge incelemesi", en: "Document review with read fields" } },
+            { file: "inconsistencies", caption: { tr: "Belgeler arası tutarsızlıklar", en: "Inconsistencies between documents" } },
+            { file: "review-queue", caption: { tr: "Önem ve SLA'ya göre inceleme kuyruğu", en: "Review queue by severity and SLA" } },
+            { file: "dashboard-dark", caption: { tr: "Koyu tema", en: "Dark theme" } }
+        ]
+    },
+    {
         id: "termorai",
         name: "Termorai",
-        featured: true,
         summary: {
             tr: "Sözleşmeleri okuyan, riskleri işaretleyen ve yükümlülükleri takip eden çok kiracılı sözleşme zekâsı platformu.",
             en: "A multi-tenant contract intelligence platform that reads contracts, flags risks and tracks obligations."
