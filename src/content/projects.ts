@@ -18,7 +18,6 @@ export const projects: Project[] = [
     {
         id: "embarance",
         name: "Embarance",
-        featured: true,
         summary: {
             tr: "Sigorta şirketlerinin hasar dosyalarını okuyan, eksik belge ve tutarsızlıkları işaretleyen çok kiracılı hasar operasyon platformu.",
             en: "A multi-tenant claim operations platform for insurers that reads claim files and flags missing documents and inconsistencies."
